@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "deployaja": {
+      "url": "https://deployaja.com/api/mcp",
+      "headers": {
+        "Authorization": "Bearer dpj_mcp_TEMPEL_TOKEN_ANDA_DI_SINI"
+      }
+    }
+  }
+}
