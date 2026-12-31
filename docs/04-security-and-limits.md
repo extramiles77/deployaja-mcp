@@ -1,12 +1,17 @@
-# 04 — Model Keamanan, Batas Kuota & Troubleshooting
+<p align="right">
+  <a href="../README.md">← Beranda</a> &nbsp;|&nbsp; <strong>🇮🇩 Bahasa Indonesia</strong> &nbsp;|&nbsp; <a href="./en/04-security-and-limits.md">🇬🇧 English</a>
+</p>
 
-## 1. Isolasi 3 Lapis (Zero Billing & Zero Destructive)
+# 04 — Batasan Akses, Kuota Harian & Troubleshooting
 
-| Lapisan | Mekanisme Proteksi |
+## 1. Batasan Akses MCP
+
+| Area | Kebijakan |
 | :--- | :--- |
-| **Lapis 1 — Edge Middleware** | Token `dpj_mcp_*` hanya diizinkan pada endpoint eksak `/api/mcp`. Segala permintaan ke `/dashboard/*`, `/api/billing`, `/api/growth`, `/api/vps`, `/api/domains`, atau `/api/settings` langsung ditolak `HTTP 403 MCP_ACCESS_DENIED`. |
-| **Lapis 2 — Validasi Scope & Tool MCP** | Pembuatan maupun pembaruan token (`/api/mcp/keys`) menolak keras scope billing/saldo/pembayaran/admin/password/destruktif (`HTTP 403`). Handler `/api/mcp` memblokir nama tool terlarang, file sensitif (`.env*`, `wp-config.php`, `.ssh/*`, `.git/*`, `*.pem`, `*.key`), serta menyensor field finansial/rahasia secara rekursif pada seluruh output JSON. |
-| **Lapis 3 — Database & Audit Trail** | Constraint `CHECK (allow_destructive = false)` pada tabel `mcp_api_keys`, pengikatan ketat `user_id` & `allowed_service_ids`, serta pencatatan otomatis seluruh eksekusi tool maupun percobaan blokir ke **Log History** (`/dashboard/logs` & `/dashboard/ai-mcp`). |
+| **Page Billing & Saldo** | Token MCP (`dpj_mcp_*`) tidak memiliki akses ke `/dashboard/billing`, saldo Credits, invoice, top-up, maupun transaksi pembayaran. |
+| **Akses Layanan & Scope** | Token hanya dapat mengakses endpoint `https://deployaja.com/api/mcp` sesuai 20 scope granular Full CRUD (`ON`/`OFF`) dan daftar layanan yang diizinkan pemilik akun. |
+| **Konfirmasi Hapus Layanan & File Sensitif** | Hapus layanan permanen (`vps_delete`, `hosting_delete_site`) memerlukan scope `vps:delete`/`hosting:delete` aktif serta parameter konfirmasi nama/domain eksak. Perubahan password/2FA serta pembacaan/modifikasi file sensitif (`.env*`, `wp-config.php`, `.ssh/*`, `.git/*`, `*.pem`, `*.key`) tidak diizinkan melalui MCP. |
+| **Audit Aktivitas** | Seluruh pemanggilan tool MCP dicatat otomatis di **Log History** (`/dashboard/logs`) dan panel **AI MCP Access** (`/dashboard/ai-mcp`). |
 
 ## 2. Batas Rate Limit & Kuota Harian Anti-Bot
 - **Rate Limit per Token (RPM):** Dapat dipilih saat membuat/mengedit token (`10`, `20`, `30`, atau `60` request/menit).
