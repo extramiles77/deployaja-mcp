@@ -1,3 +1,7 @@
+<p align="right">
+  <a href="../README.md">← Beranda</a> &nbsp;|&nbsp; <strong>🇮🇩 Bahasa Indonesia</strong> &nbsp;|&nbsp; <a href="./en/03-agent-workflows.md">🇬🇧 English</a>
+</p>
+
 # 03 — Contoh Alur Kerja End-to-End untuk AI Agent
 
 Berikut contoh prompt dan alur eksekusi nyata yang dapat langsung dijalankan oleh AI Agent setelah terhubung ke `https://deployaja.com/api/mcp`.

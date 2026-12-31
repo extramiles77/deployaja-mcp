@@ -1,14 +1,16 @@
-# Deployaja User MCP Server (llms.txt)
+# Deployaja User MCP Server v3.0 (llms.txt)
 
-> Official Streamable HTTP Model Context Protocol (MCP) server for Deployaja.com member accounts.
+> Official Streamable HTTP Model Context Protocol (MCP) server for Deployaja.com member accounts (Full CRUD — Create, Read, Update, Delete — Non-Billing).
 > Endpoint: https://deployaja.com/api/mcp
 > Protocol: MCP Streamable HTTP (JSON-RPC 2.0, protocolVersion: 2025-03-26)
 > Auth Header: Authorization: Bearer dpj_mcp_<token>
 > Token Management Dashboard: https://deployaja.com/dashboard/ai-mcp
+> Languages: Indonesian (README.md, default) | English (README.en.md)
 
-## Security Boundaries (Permanent Server-Enforced)
+## Access Boundaries (Server-Enforced)
 - Billing, wallet balance (Deployaja Credits), top-up, invoices, paid orders, promo redemptions, and affiliate payouts are PERMANENTLY DENIED (HTTP 403).
-- Service deletion/termination, password/2FA changes, and sensitive file reads (.env*, wp-config.php, .ssh/*, .git/*, *.pem, *.key) are PERMANENTLY DENIED.
+- Password/2FA changes and sensitive file access (.env*, wp-config.php, .ssh/*, .git/*, *.pem, *.key) are PERMANENTLY DENIED.
+- Service deletion tools (`vps_delete`, `hosting_delete_site`) require their respective `vps:delete` / `hosting:delete` scopes AND exact confirmation parameters (`confirm_name` / `confirm_domain`).
 - Every token is strictly bound to its owning user account and optionally restricted to specific `allowed_service_ids`.
 
 ## Connection Configuration (Universal)
@@ -26,28 +28,30 @@
 ```
 
 ## Handshake Sequence
-1. POST https://deployaja.com/api/mcp -> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"agent","version":"1.0"}}}
+1. POST https://deployaja.com/api/mcp -> {"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-03-26","capabilities":{},"clientInfo":{"name":"agent","version":"1.0.0"}}}
 2. POST https://deployaja.com/api/mcp -> {"jsonrpc":"2.0","method":"notifications/initialized"} (returns HTTP 202)
 3. POST https://deployaja.com/api/mcp -> {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
 4. POST https://deployaja.com/api/mcp -> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"dashboard_overview","arguments":{}}}
 
-## Granular Scopes (18 total, all ON by default)
+## Granular CRUD Scopes (20 total, 56 tools, all ON by default)
 - dashboard:read -> dashboard_overview
 - vps:read -> vps_list, vps_get_detail, vps_firewall_list
-- vps:write -> vps_power_action, vps_firewall_add_rule, vps_toggle_auto_renew
-- hosting:read -> hosting_list_sites, hosting_get_detail, hosting_list_files, hosting_read_file, hosting_read_logs
-- hosting:deploy -> hosting_write_file, hosting_wp_action, hosting_runtime_action, hosting_setup_ssl
+- vps:write -> vps_power_action, vps_rename, vps_firewall_add_rule, vps_firewall_delete_rule, vps_toggle_auto_renew
+- vps:delete -> vps_delete (requires confirm_name)
+- hosting:read -> hosting_list_sites, hosting_get_detail, hosting_list_files, hosting_read_file, hosting_backups_list, hosting_read_logs
+- hosting:deploy -> hosting_write_file, hosting_mkdir, hosting_rename_file, hosting_delete_file, hosting_update_config, hosting_switch_domain, hosting_backup_create, hosting_backup_restore, hosting_wp_action, hosting_runtime_action, hosting_setup_ssl
 - hosting:exec -> hosting_run_command
+- hosting:delete -> hosting_delete_site (requires confirm_domain)
 - domains:read -> domains_list, domains_get_detail
 - domains:write -> domains_update_nameservers, domains_set_registrar_lock, domains_toggle_auto_renew
 - dns:read -> dns_list_records
-- dns:write -> dns_upsert_record, dns_remove_record
+- dns:write -> dns_upsert_record, dns_apply_preset, dns_remove_record
 - security:read -> security_list_scans
-- security:scan -> security_run_scan (50 requests/day WIB quota)
-- tools:run -> cloud_tools_run (50 requests/day WIB quota)
+- security:scan -> security_run_scan (50/day WIB quota), security_delete_scan
+- tools:run -> cloud_tools_run (50/day WIB quota)
 - logs:read -> logs_list (rolling 2-day WIB window)
 - support:read -> support_list_tickets, support_get_ticket
-- support:write -> support_create_ticket, support_reply_ticket
+- support:write -> support_create_ticket, support_reply_ticket, support_update_ticket, support_delete_ticket
 - settings:read -> account_get_profile, ssh_keys_list, notifications_list
 - settings:write -> account_update_profile, ssh_keys_add, ssh_keys_remove, notifications_mark_read
 
@@ -55,3 +59,4 @@
 - Per-token RPM limit: configurable 10–60 req/min (default 30 req/min).
 - Security Advisor (`security_run_scan`): max 50 requests/day per account, auto-resets at 00:00 WIB (Asia/Jakarta).
 - Cloud Tools (`cloud_tools_run`): max 50 requests/day per account, auto-resets at 00:00 WIB (Asia/Jakarta).
+- Hosting Backups: max 5 creates/hour, max 3 restores/hour per site.

@@ -1,9 +1,13 @@
+<p align="right">
+  <a href="../README.md">← Beranda</a> &nbsp;|&nbsp; <strong>🇮🇩 Bahasa Indonesia</strong> &nbsp;|&nbsp; <a href="./en/01-quickstart.md">🇬🇧 English</a>
+</p>
+
 # 01 — Panduan Quickstart Koneksi AI Agent ke Deployaja MCP
 
 ## Prasyarat
 1. Akun aktif di [https://deployaja.com](https://deployaja.com).
 2. Token MCP (`dpj_mcp_...`) yang dibuat di menu **AI MCP Access** (`https://deployaja.com/dashboard/ai-mcp`).
-   - Saat membuat token baru, **seluruh 18 izin scope non-billing otomatis berstatus `ON`**.
+   - Saat membuat token baru, **seluruh 20 izin scope CRUD non-billing otomatis berstatus `ON`**.
    - Anda bebas mematikan (`OFF`) atau menyalakan (`ON`) scope tertentu sebelum membuat token, atau mengubahnya kapan saja lewat tombol **Atur Scope** pada token aktif.
 
 ---
