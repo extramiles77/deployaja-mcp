@@ -7,9 +7,10 @@
 > Token Management Dashboard: https://deployaja.com/dashboard/ai-mcp
 > Languages: Indonesian (README.md, default) | English (README.en.md)
 
-## Access Boundaries (Server-Enforced)
+## Access Boundaries (7-Layer Defense-in-Depth)
 - Billing, wallet balance (Deployaja Credits), top-up, invoices, paid orders, promo redemptions, and affiliate payouts are PERMANENTLY DENIED (HTTP 403).
 - Password/2FA changes and sensitive file access (.env*, wp-config.php, .ssh/*, .git/*, *.pem, *.key) are PERMANENTLY DENIED.
+- Every token supports configurable TTL (`expires_at`), optional IPv4/CIDR Allowlist (`allowed_ips`), Cloudflare Turnstile creation guard, and automatic security email alerts.
 - Service deletion tools (`vps_delete`, `hosting_delete_site`) require their respective `vps:delete` / `hosting:delete` scopes AND exact confirmation parameters (`confirm_name` / `confirm_domain`).
 - Every token is strictly bound to its owning user account and optionally restricted to specific `allowed_service_ids`.
 

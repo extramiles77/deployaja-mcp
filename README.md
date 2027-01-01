@@ -35,13 +35,14 @@ Panduan publik resmi untuk menghubungkan **AI Agent & AI IDE** (*Antigravity, Cu
 
 ### Langkah 1 — Buat Token MCP di Dashboard Deployaja
 1. Login ke [https://deployaja.com/dashboard/ai-mcp](https://deployaja.com/dashboard/ai-mcp).
-2. Pada formulir **Buat Token MCP Baru**, isi **Nama Token** (contoh: `Cursor Laptop Kerja`).
+2. Pada formulir **Buat Token MCP Baru**, isi **Nama Token** (contoh: `Claude`, `Codex`, `Antigravity`, `Cursor`, `Muse`, `Gemini`, `Deepseek`, dll.).
 3. Pilih **Rate Limit (RPM)** (`10` / `20` / `30` / `60` req/menit).
 4. Pada bagian **Izin Scope Granular (Tanpa Akses Billing/Saldo)**:
    - Secara **default seluruh 20 scope CRUD berstatus `ON` (Aktif)**.
    - Anda dapat mematikan (`OFF`) atau menyalakan (`ON`) setiap scope (`READ` / `WRITE` / `DELETE`) secara manual sesuai kebutuhan AI Agent Anda, baik saat membuat token maupun kapan saja pada token aktif lewat tombol **Atur Scope**.
 5. *(Opsional)* Batasi token hanya ke layanan tertentu, atau biarkan kosong untuk semua layanan non-billing milik akun Anda.
-6. Klik **Buat Token MCP** lalu salin token `dpj_mcp_...` (hanya ditampilkan 1 kali).
+6. Sesuaikan **Pengamanan 7-Layer Defense-in-Depth**: pilih **Masa Berlaku Token (TTL)** (`30`/`90`/`180`/`365` hari atau Tanpa Batas), tambahkan **IP / CIDR Allowlist** bila perlu (tersedia tombol `+ IP Saya`), aktifkan **Notifikasi Email Keamanan**, lalu selesaikan verifikasi **Cloudflare Turnstile**.
+7. Klik **Buat Token MCP** lalu salin token `dpj_mcp_...` (hanya ditampilkan 1 kali).
 
 ### Langkah 2 — Pasang di AI Agent / IDE Anda
 
