@@ -35,13 +35,14 @@ Official public guide to connect **AI Agents & AI IDEs** (*Antigravity, Cursor, 
 
 ### Step 1 — Create an MCP Token in Deployaja Dashboard
 1. Sign in to [https://deployaja.com/dashboard/ai-mcp](https://deployaja.com/dashboard/ai-mcp).
-2. Under **Buat Token MCP Baru** (Create New MCP Token), enter a **Token Name** (e.g., `Cursor Work Laptop`).
+2. Under **Buat Token MCP Baru** (Create New MCP Token), enter a **Token Name** (e.g., `Claude`, `Codex`, `Antigravity`, `Cursor`, `Muse`, `Gemini`, `Deepseek`, etc.).
 3. Select a **Rate Limit (RPM)** (`10` / `20` / `30` / `60` req/min).
 4. Under **Granular Permission Scopes (No Billing/Balance Access)**:
    - By **default, all 20 non-billing CRUD scopes are `ON` (Active)**.
    - You can manually toggle any scope (`READ` / `WRITE` / `DELETE`) `OFF` or `ON` before creating the token, or edit scopes at any time on an active token via **Atur Scope** (Edit Scopes).
 5. *(Optional)* Restrict the token to specific services, or leave it unselected to allow all non-billing services owned by your account.
-6. Click **Buat Token MCP** and copy the `dpj_mcp_...` token immediately (shown once).
+6. Configure **7-Layer Defense-in-Depth**: pick a **Token TTL** (`30`/`90`/`180`/`365` days or No Expiry), optionally set an **IP / CIDR Allowlist** (with 1-click `+ IP Saya`), keep **Security Email Alerts** `ON`, and complete the **Cloudflare Turnstile** check.
+7. Click **Buat Token MCP** and copy the `dpj_mcp_...` token immediately (shown once).
 
 ### Step 2 — Configure Your AI Agent / IDE
 
