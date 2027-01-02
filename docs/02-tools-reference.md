@@ -59,7 +59,7 @@ Seluruh tool di bawah dipanggil via `POST https://deployaja.com/api/mcp` dengan 
 | `hosting_read_logs` | `hosting:read` | R | `service_id`, `source?`, `lines?` (`10–200`) | Membaca log `nginx_error`, `nginx_access`, `php_error`, `app_journal`, `cron`. |
 | `hosting_run_command` | `hosting:exec` | U | `service_id`, `preset` | Menjalankan preset aman App Pro (`npm_install`, `npm_build`, `composer_install`, `laravel_key`, `laravel_migrate`, `laravel_cache`, `laravel_optimize`). |
 | `hosting_wp_action` | `hosting:deploy` | U | `service_id`, `action` | Aksi WordPress: `flush_cache`, `maintenance_on`, `maintenance_off`, `create_staging`, `backup_now`. |
-| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`\|`switch_runtime`), `runtime?`, `repo_url?`, `branch?` | Menjalankan Git Auto-Deploy (Static Web / App Pro), restart, atau ganti runtime (7 opsi) App Pro. |
+| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`\|`switch_runtime`), `runtime?` (`laravel`\|`node22`\|`pocketbase`\|`php83`\|`php82`\|`php81`\|`custom`), `repo_url?`, `branch?` | Menjalankan Git Auto-Deploy (Static Web / App Pro), restart, atau ganti runtime (7 opsi) App Pro. |
 | `hosting_setup_ssl` | `hosting:deploy` | U | `service_id`, `force_https?` | Menerbitkan/memperbarui SSL Let's Encrypt & mengaktifkan Force HTTPS. |
 | `hosting_delete_site` | `hosting:delete` | D | `service_id`, `confirm_domain` | Menghapus situs Hosting Murah permanen + bersihkan DNS (wajib `confirm_domain`). |
 

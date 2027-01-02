@@ -59,7 +59,7 @@ Invoke any tool below via `POST https://deployaja.com/api/mcp` using the `tools/
 | `hosting_read_logs` | `hosting:read` | R | `service_id`, `source?`, `lines?` (`10–200`) | Read `nginx_error`, `nginx_access`, `php_error`, `app_journal`, or `cron` logs. |
 | `hosting_run_command` | `hosting:exec` | U | `service_id`, `preset` | Run verified App Pro build/migrate presets (`npm_install`, `npm_build`, `composer_install`, `laravel_key`, `laravel_migrate`, `laravel_cache`, `laravel_optimize`). |
 | `hosting_wp_action` | `hosting:deploy` | U | `service_id`, `action` | WordPress actions: `flush_cache`, `maintenance_on`, `maintenance_off`, `create_staging`, `backup_now`. |
-| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`\|`switch_runtime`), `runtime?`, `repo_url?`, `branch?` | Trigger Git Auto-Deploy (Static Web / App Pro), restart, or switch runtime (7 options) on App Pro. |
+| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`\|`switch_runtime`), `runtime?` (`laravel`\|`node22`\|`pocketbase`\|`php83`\|`php82`\|`php81`\|`custom`), `repo_url?`, `branch?` | Trigger Git Auto-Deploy (Static Web / App Pro), restart, or switch runtime (7 options) on App Pro. |
 | `hosting_setup_ssl` | `hosting:deploy` | U | `service_id`, `force_https?` | Issue/renew Let's Encrypt SSL certificate & toggle Force HTTPS. |
 | `hosting_delete_site` | `hosting:delete` | D | `service_id`, `confirm_domain` | Permanently delete a Hosting site & clean up DNS (requires exact `confirm_domain`). |
 

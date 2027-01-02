@@ -52,3 +52,17 @@ Ready-to-use prompts and tool execution sequences once your AI Agent is connecte
 1. `cloud_tools_run` (`{"tool": "port-check", "target": "yourdomain.com", "port": 443}`).
 2. `logs_list` (`{"limit": 20}`).
 3. `support_create_ticket` (`{"department": "Teknis", "priority": "HIGH", "subject": "...", "message": "..."}`).
+
+---
+
+## Scenario 5 — Fetch a UI Desain Visual Style (151 Styles) & Deploy Laravel App Pro
+**Prompt to AI Agent:**
+> "Search the Deployaja UI Desain Visual catalog for an editorial/minimalist style, fetch its `design.md` and `style.md` specs to guide my frontend build, then ensure my App Pro site is set to the `laravel` runtime, trigger Git deploy from `main`, install Composer dependencies, run database migrations, and optimize Laravel caches."
+
+**Tool Call Sequence:**
+1. `ui_styles_list` (`{"query": "editorial", "category": "editorial", "limit": 10}`) → pick the best `style_id` (e.g., `001-flat-design`).
+2. `ui_styles_get` (`{"style_id": "001-flat-design", "kind": "both"}`) → fetch full `design.md` & `style.md` visual tokens and layout specs.
+3. `hosting_list_sites` → locate the `app-pro` site `service_id`.
+4. `hosting_runtime_action` (`{"service_id": "...", "action": "switch_runtime", "runtime": "laravel"}`) → ensure the Laravel Full-Stack runtime is active.
+5. `hosting_runtime_action` (`{"service_id": "...", "action": "git_deploy", "repo_url": "https://github.com/org/app.git", "branch": "main"}`) → pull the latest commit.
+6. `hosting_run_command` in sequence: `composer_install` → `laravel_migrate` → `laravel_optimize` (`laravel_key`, `laravel_cache`, `npm_install`, and `npm_build` are also available).
