@@ -18,16 +18,16 @@
   <p>
     <a href="https://deployaja.com/dashboard/ai-mcp"><img src="https://img.shields.io/badge/MCP%20Endpoint-deployaja.com%2Fapi%2Fmcp-111111?style=flat-square" alt="MCP Endpoint" /></a>
     <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/Protocol-Streamable%20HTTP%20JSON--RPC%202.0-0F766E?style=flat-square" alt="Protocol" /></a>
-    <a href="./docs/02-tools-reference.md"><img src="https://img.shields.io/badge/Full%20CRUD-56%20Tools%20%7C%2020%20Scopes-2563EB?style=flat-square" alt="56 Tools | 20 Scopes" /></a>
+    <a href="./docs/02-tools-reference.md"><img src="https://img.shields.io/badge/Full%20CRUD-58%20Tools%20%7C%2020%20Scopes-2563EB?style=flat-square" alt="58 Tools | 20 Scopes" /></a>
     <a href="./docs/04-security-and-limits.md"><img src="https://img.shields.io/badge/Page%20Billing-Dikecualikan-DC2626?style=flat-square" alt="Billing Excluded" /></a>
   </p>
 </div>
 
 ---
 
-Panduan publik resmi untuk menghubungkan **AI Agent & AI IDE** (*Antigravity, Cursor, Claude Desktop, Claude Code CLI, Windsurf, Cline, OpenAI Agents,* maupun klien JSON-RPC kustom) ke akun member **[Deployaja.com](https://deployaja.com)** melalui **Model Context Protocol (MCP) Streamable HTTP v3.0**.
+Panduan publik resmi untuk menghubungkan **AI Agent & AI IDE** (*Antigravity, Cursor, Claude Desktop, Claude Code CLI, Windsurf, Cline, OpenAI Agents,* maupun klien JSON-RPC kustom) ke akun member **[Deployaja.com](https://deployaja.com)** melalui **Model Context Protocol (MCP) Streamable HTTP v3.1**.
 
-> **Ringkasan Akses:** Token MCP (`dpj_mcp_*`) memberi AI Agent kontrol penuh **Create, Read, Update & Delete (CRUD)** atas seluruh fitur dan halaman dashboard member Anda (**Cloud VPS, Hosting Murah, Domain & DNS, Security Advisor, Cloud Tools, Log History, Tiket Support, Profil, SSH Keys, & Notifikasi**), **kecuali halaman Billing & Saldo**.
+> **Ringkasan Akses:** Token MCP (`dpj_mcp_*`) memberi AI Agent kontrol penuh **Create, Read, Update & Delete (CRUD)** atas seluruh fitur dan halaman dashboard member Anda (**Cloud VPS, Hosting Murah, Domain & DNS, UI Desain Visual 151 Gaya, Security Advisor, Cloud Tools, Log History, Tiket Support, Profil, SSH Keys, & Notifikasi**), **kecuali halaman Billing & Saldo**.
 
 ---
 
@@ -90,13 +90,13 @@ curl -sS -X POST https://deployaja.com/api/mcp \
 
 | Grup | Scope | Akses | Ringkasan Fitur |
 | :--- | :--- | :---: | :--- |
-| **Ringkasan** | `dashboard:read` | Read | Ringkasan layanan aktif, skor keamanan terbaru, kuota harian, & log non-billing |
+| **Ringkasan** | `dashboard:read` | Read | Ringkasan layanan aktif, katalog 151 gaya UI Desain Visual (`design.md`/`style.md`), skor keamanan terbaru, kuota harian, & log non-billing |
 | **Cloud VPS** | `vps:read` | Read | List VPS, detail spesifikasi/IP/OS, & daftar aturan firewall |
 | **Cloud VPS** | `vps:write` | Write | `start`/`stop`/`restart` VPS, rename VPS, tambah/hapus rule firewall, & toggle auto-renew |
 | **Cloud VPS** | `vps:delete` | Delete | Hapus/terminate instance Cloud VPS milik akun (wajib konfirmasi `confirm_name`) |
 | **Hosting Murah** | `hosting:read` | Read | List situs, detail, file explorer, baca file aman, daftar backup, & live logs |
-| **Hosting Murah** | `hosting:deploy` | Write | Buat folder, tulis/rename/hapus file, ubah config, ganti domain, backup/restore, Git deploy, SSL, & WordPress |
-| **Hosting Murah** | `hosting:exec` | Write | Preset build/migrate terverifikasi App Pro (`npm_install`, `npm_build`, `composer_install`, `laravel_migrate`, `laravel_optimize`) |
+| **Hosting Murah** | `hosting:deploy` | Write | Buat folder, tulis/rename/hapus file, ubah config, ganti domain, ganti runtime (7 opsi), backup/restore, Git deploy, SSL, & WordPress |
+| **Hosting Murah** | `hosting:exec` | Write | Preset build/migrate terverifikasi App Pro (`npm_install`, `npm_build`, `composer_install`, `laravel_key`, `laravel_migrate`, `laravel_cache`, `laravel_optimize`) |
 | **Hosting Murah** | `hosting:delete` | Delete | Hapus permanen situs Hosting Murah & bersihkan DNS terkait (wajib konfirmasi `confirm_domain`) |
 | **Domain & DNS** | `domains:read` | Read | List domain aktif, detail, nameserver, masa aktif, & status lock |
 | **Domain & DNS** | `domains:write` | Write | Update nameserver, registrar transfer lock, & toggle auto-renew |
@@ -127,7 +127,7 @@ curl -sS -X POST https://deployaja.com/api/mcp \
 | :--- | :--- | :--- |
 | [`README.md`](./README.md) | [`README.en.md`](./README.en.md) | Halaman utama & Quickstart 3 menit |
 | [`docs/01-quickstart.md`](./docs/01-quickstart.md) | [`docs/en/01-quickstart.md`](./docs/en/01-quickstart.md) | Panduan koneksi per klien AI (Antigravity, Cursor, Claude, Windsurf, Cline, HTTP) |
-| [`docs/02-tools-reference.md`](./docs/02-tools-reference.md) | [`docs/en/02-tools-reference.md`](./docs/en/02-tools-reference.md) | Referensi lengkap 56 MCP tools CRUD + skema argumen & contoh JSON-RPC |
+| [`docs/02-tools-reference.md`](./docs/02-tools-reference.md) | [`docs/en/02-tools-reference.md`](./docs/en/02-tools-reference.md) | Referensi lengkap 58 MCP tools CRUD + skema argumen & contoh JSON-RPC |
 | [`docs/03-agent-workflows.md`](./docs/03-agent-workflows.md) | [`docs/en/03-agent-workflows.md`](./docs/en/03-agent-workflows.md) | Contoh alur kerja end-to-end & prompt siap pakai untuk AI Agent |
 | [`docs/04-security-and-limits.md`](./docs/04-security-and-limits.md) | [`docs/en/04-security-and-limits.md`](./docs/en/04-security-and-limits.md) | Batasan akses, rate limit RPM, kuota 50/hari WIB, & troubleshooting |
 | [`llms.txt`](./llms.txt) | [`llms.txt`](./llms.txt) | Ringkasan terstruktur khusus dibaca langsung oleh AI Agent |

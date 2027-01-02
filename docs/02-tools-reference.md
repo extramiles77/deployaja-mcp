@@ -2,7 +2,7 @@
   <a href="../README.md">← Beranda</a> &nbsp;|&nbsp; <strong>🇮🇩 Bahasa Indonesia</strong> &nbsp;|&nbsp; <a href="./en/02-tools-reference.md">🇬🇧 English</a>
 </p>
 
-# 02 — Referensi Lengkap 56 Tools CRUD Deployaja User MCP
+# 02 — Referensi Lengkap 58 Tools CRUD Deployaja User MCP
 
 Seluruh tool di bawah dipanggil via `POST https://deployaja.com/api/mcp` dengan metode `tools/call`:
 
@@ -20,10 +20,12 @@ Seluruh tool di bawah dipanggil via `POST https://deployaja.com/api/mcp` dengan 
 
 ---
 
-## 1. Dashboard Ringkasan (`dashboard:read`)
+## 1. Dashboard Ringkasan & UI Desain Visual (`dashboard:read`)
 | Tool | Operasi | Argumen | Deskripsi |
 | :--- | :---: | :--- | :--- |
 | `dashboard_overview` | R | `{}` | Ringkasan layanan aktif (VPS, Hosting, Domain), skor Security Advisor terakhir, sisa kuota harian (50/hari), & 10 log non-billing terbaru. |
+| `ui_styles_list` | R | `query?`, `category?`, `tier?` (`0–6`), `limit?` (`1–50`) | Cari & filter katalog 151 gaya UI Desain Visual Deployaja berdasarkan kata kunci, kategori, atau tingkat popularitas. |
+| `ui_styles_get` | R | `style_id`, `kind?` (`design`\|`style`\|`both`) | Ambil spesifikasi token & tata letak `design.md` dan/atau `style.md` untuk satu gaya UI (contoh: `001-flat-design`). |
 
 ## 2. Cloud VPS (`vps:read`, `vps:write`, `vps:delete`)
 | Tool | Scope | Operasi | Argumen Wajib / Opsional | Deskripsi |
@@ -55,9 +57,9 @@ Seluruh tool di bawah dipanggil via `POST https://deployaja.com/api/mcp` dengan 
 | `hosting_backup_create` | `hosting:deploy` | C | `service_id` | Membuat snapshot backup off-site on-demand (maks. 5×/jam). |
 | `hosting_backup_restore` | `hosting:deploy` | U | `service_id`, `snapshot_id` | Restore situs 1-klik dari snapshot backup (maks. 3×/jam). |
 | `hosting_read_logs` | `hosting:read` | R | `service_id`, `source?`, `lines?` (`10–200`) | Membaca log `nginx_error`, `nginx_access`, `php_error`, `app_journal`, `cron`. |
-| `hosting_run_command` | `hosting:exec` | U | `service_id`, `preset` | Menjalankan preset aman App Pro (`npm_install`, `npm_build`, `composer_install`, `laravel_migrate`, `laravel_optimize`). |
+| `hosting_run_command` | `hosting:exec` | U | `service_id`, `preset` | Menjalankan preset aman App Pro (`npm_install`, `npm_build`, `composer_install`, `laravel_key`, `laravel_migrate`, `laravel_cache`, `laravel_optimize`). |
 | `hosting_wp_action` | `hosting:deploy` | U | `service_id`, `action` | Aksi WordPress: `flush_cache`, `maintenance_on`, `maintenance_off`, `create_staging`, `backup_now`. |
-| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`), `repo_url?`, `branch?` | Menjalankan Git Auto-Deploy atau restart runtime App Pro. |
+| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`\|`switch_runtime`), `runtime?`, `repo_url?`, `branch?` | Menjalankan Git Auto-Deploy (Static Web / App Pro), restart, atau ganti runtime (7 opsi) App Pro. |
 | `hosting_setup_ssl` | `hosting:deploy` | U | `service_id`, `force_https?` | Menerbitkan/memperbarui SSL Let's Encrypt & mengaktifkan Force HTTPS. |
 | `hosting_delete_site` | `hosting:delete` | D | `service_id`, `confirm_domain` | Menghapus situs Hosting Murah permanen + bersihkan DNS (wajib `confirm_domain`). |
 

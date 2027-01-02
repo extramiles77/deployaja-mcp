@@ -1,4 +1,4 @@
-# Deployaja User MCP Server v3.0 (llms.txt)
+# Deployaja User MCP Server v3.1 (llms.txt)
 
 > Official Streamable HTTP Model Context Protocol (MCP) server for Deployaja.com member accounts (Full CRUD — Create, Read, Update, Delete — Non-Billing).
 > Endpoint: https://deployaja.com/api/mcp
@@ -34,14 +34,14 @@
 3. POST https://deployaja.com/api/mcp -> {"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
 4. POST https://deployaja.com/api/mcp -> {"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"dashboard_overview","arguments":{}}}
 
-## Granular CRUD Scopes (20 total, 56 tools, all ON by default)
-- dashboard:read -> dashboard_overview
+## Granular CRUD Scopes (20 total, 58 tools, all ON by default)
+- dashboard:read -> dashboard_overview, ui_styles_list (151 UI Desain Visual styles), ui_styles_get (design.md & style.md)
 - vps:read -> vps_list, vps_get_detail, vps_firewall_list
 - vps:write -> vps_power_action, vps_rename, vps_firewall_add_rule, vps_firewall_delete_rule, vps_toggle_auto_renew
 - vps:delete -> vps_delete (requires confirm_name)
 - hosting:read -> hosting_list_sites, hosting_get_detail, hosting_list_files, hosting_read_file, hosting_backups_list, hosting_read_logs
-- hosting:deploy -> hosting_write_file, hosting_mkdir, hosting_rename_file, hosting_delete_file, hosting_update_config, hosting_switch_domain, hosting_backup_create, hosting_backup_restore, hosting_wp_action, hosting_runtime_action, hosting_setup_ssl
-- hosting:exec -> hosting_run_command
+- hosting:deploy -> hosting_write_file, hosting_mkdir, hosting_rename_file, hosting_delete_file, hosting_update_config, hosting_switch_domain, hosting_backup_create, hosting_backup_restore, hosting_wp_action, hosting_runtime_action (git_deploy, restart, switch_runtime: laravel/node22/pocketbase/php83/php82/php81/custom), hosting_setup_ssl
+- hosting:exec -> hosting_run_command (7 App Pro presets: npm_install, npm_build, composer_install, laravel_key, laravel_migrate, laravel_cache, laravel_optimize)
 - hosting:delete -> hosting_delete_site (requires confirm_domain)
 - domains:read -> domains_list, domains_get_detail
 - domains:write -> domains_update_nameservers, domains_set_registrar_lock, domains_toggle_auto_renew
