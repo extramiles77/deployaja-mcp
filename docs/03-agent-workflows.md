@@ -52,3 +52,17 @@ Berikut contoh prompt dan alur eksekusi nyata yang dapat langsung dijalankan ole
 1. `cloud_tools_run` (`{"tool": "port-check", "target": "domainanda.com", "port": 443}`).
 2. `logs_list` (`{"limit": 20}`).
 3. `support_create_ticket` (`{"department": "Teknis", "priority": "HIGH", "subject": "...", "message": "..."}`).
+
+---
+
+## Skenario 5 — Ambil Gaya UI Desain Visual (151 Gaya) & Deploy Laravel App Pro
+**Prompt ke AI Agent:**
+> "Carikan gaya UI editorial/minimalis di katalog UI Desain Visual Deployaja, ambil spesifikasi `design.md` & `style.md`-nya untuk membangun tampilan frontend, lalu pastikan situs App Pro saya memakai runtime `laravel`, jalankan Git deploy dari branch `main`, instal dependensi Composer, migrasi database, dan optimasi cache Laravel."
+
+**Urutan Tool:**
+1. `ui_styles_list` (`{"query": "editorial", "category": "editorial", "limit": 10}`) → memilih `style_id` terbaik (misalnya `001-flat-design`).
+2. `ui_styles_get` (`{"style_id": "001-flat-design", "kind": "both"}`) → mengambil spesifikasi lengkap `design.md` & `style.md` untuk diterapkan ke kode UI.
+3. `hosting_list_sites` → mengambil `service_id` situs paket `app-pro`.
+4. `hosting_runtime_action` (`{"service_id": "...", "action": "switch_runtime", "runtime": "laravel"}`) → memastikan runtime Laravel Full-Stack aktif.
+5. `hosting_runtime_action` (`{"service_id": "...", "action": "git_deploy", "repo_url": "https://github.com/org/app.git", "branch": "main"}`) → menarik kode terbaru.
+6. `hosting_run_command` berurutan: `composer_install` → `laravel_migrate` → `laravel_optimize` (tersedia pula `laravel_key`, `laravel_cache`, `npm_install`, `npm_build`).
