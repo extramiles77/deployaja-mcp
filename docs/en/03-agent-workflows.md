@@ -57,11 +57,11 @@ Ready-to-use prompts and tool execution sequences once your AI Agent is connecte
 
 ## Scenario 5 — Fetch a UI Desain Visual Style (151 Styles) & Deploy Laravel App Pro
 **Prompt to AI Agent:**
-> "Search the Deployaja UI Desain Visual catalog for an editorial/minimalist style, fetch its `design.md` and `style.md` specs to guide my frontend build, then ensure my App Pro site is set to the `laravel` runtime, trigger Git deploy from `main`, install Composer dependencies, run database migrations, and optimize Laravel caches."
+> "Search the Deployaja UI Desain Visual catalog for a modern/minimalist style, fetch its `design.md` and `style.md` specs to guide my frontend build, then ensure my App Pro site is set to the `laravel` runtime, trigger Git deploy from `main`, install Composer dependencies, run database migrations, and optimize Laravel caches."
 
 **Tool Call Sequence:**
-1. `ui_styles_list` (`{"query": "editorial", "category": "editorial", "limit": 10}`) → pick the best `style_id` (e.g., `001-flat-design`).
-2. `ui_styles_get` (`{"style_id": "001-flat-design", "kind": "both"}`) → fetch full `design.md` & `style.md` visual tokens and layout specs.
+1. `ui_styles_list` (`{"query": "minimalis", "category": "modern", "limit": 10}`) → pick the best `style_id` (e.g., `002-minimalis` or `001-flat-design`).
+2. `ui_styles_get` (`{"style_id": "002-minimalis", "kind": "both"}`) → fetch full `design.md` & `style.md` visual tokens and layout specs.
 3. `hosting_list_sites` → locate the `app-pro` site `service_id`.
 4. `hosting_runtime_action` (`{"service_id": "...", "action": "switch_runtime", "runtime": "laravel"}`) → ensure the Laravel Full-Stack runtime is active.
 5. `hosting_runtime_action` (`{"service_id": "...", "action": "git_deploy", "repo_url": "https://github.com/org/app.git", "branch": "main"}`) → pull the latest commit.

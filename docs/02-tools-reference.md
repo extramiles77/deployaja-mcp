@@ -24,7 +24,7 @@ Seluruh tool di bawah dipanggil via `POST https://deployaja.com/api/mcp` dengan 
 | Tool | Operasi | Argumen | Deskripsi |
 | :--- | :---: | :--- | :--- |
 | `dashboard_overview` | R | `{}` | Ringkasan layanan aktif (VPS, Hosting, Domain), skor Security Advisor terakhir, sisa kuota harian (50/hari), & 10 log non-billing terbaru. |
-| `ui_styles_list` | R | `query?`, `category?`, `tier?` (`0–6`), `limit?` (`1–50`) | Cari & filter katalog 151 gaya UI Desain Visual Deployaja berdasarkan kata kunci, kategori, atau tingkat popularitas. |
+| `ui_styles_list` | R | `query?`, `category?` (`modern`\|`efek`\|`retro`\|`futuristik`\|`seni`\|`tipografi`\|`tekstur`\|`internet`\|`klasik`\|`budaya`\|`berani`\|`semua`), `tier?` (`0–6`), `limit?` (`1–50`) | Cari & filter katalog 151 gaya UI Desain Visual Deployaja berdasarkan kata kunci, kategori, atau tingkat popularitas. |
 | `ui_styles_get` | R | `style_id`, `kind?` (`design`\|`style`\|`both`) | Ambil spesifikasi token & tata letak `design.md` dan/atau `style.md` untuk satu gaya UI (contoh: `001-flat-design`). |
 
 ## 2. Cloud VPS (`vps:read`, `vps:write`, `vps:delete`)

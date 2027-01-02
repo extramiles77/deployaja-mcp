@@ -24,7 +24,7 @@ Invoke any tool below via `POST https://deployaja.com/api/mcp` using the `tools/
 | Tool | Op | Arguments | Description |
 | :--- | :---: | :--- | :--- |
 | `dashboard_overview` | R | `{}` | Summary of active services (VPS, Hosting, Domains), latest Security Advisor score, remaining daily quota (50/day), & last 10 non-billing activity logs. |
-| `ui_styles_list` | R | `query?`, `category?`, `tier?` (`0–6`), `limit?` (`1–50`) | Search and filter the 151 Deployaja UI Desain Visual styles catalog by keyword, category, or popularity tier. |
+| `ui_styles_list` | R | `query?`, `category?` (`modern`\|`efek`\|`retro`\|`futuristik`\|`seni`\|`tipografi`\|`tekstur`\|`internet`\|`klasik`\|`budaya`\|`berani`\|`semua`), `tier?` (`0–6`), `limit?` (`1–50`) | Search and filter the 151 Deployaja UI Desain Visual styles catalog by keyword, category, or popularity tier. |
 | `ui_styles_get` | R | `style_id`, `kind?` (`design`\|`style`\|`both`) | Fetch `design.md` and/or `style.md` visual tokens & layout specifications for a style (e.g. `001-flat-design`). |
 
 ## 2. Cloud VPS (`vps:read`, `vps:write`, `vps:delete`)
