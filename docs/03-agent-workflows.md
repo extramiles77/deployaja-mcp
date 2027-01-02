@@ -57,11 +57,11 @@ Berikut contoh prompt dan alur eksekusi nyata yang dapat langsung dijalankan ole
 
 ## Skenario 5 — Ambil Gaya UI Desain Visual (151 Gaya) & Deploy Laravel App Pro
 **Prompt ke AI Agent:**
-> "Carikan gaya UI editorial/minimalis di katalog UI Desain Visual Deployaja, ambil spesifikasi `design.md` & `style.md`-nya untuk membangun tampilan frontend, lalu pastikan situs App Pro saya memakai runtime `laravel`, jalankan Git deploy dari branch `main`, instal dependensi Composer, migrasi database, dan optimasi cache Laravel."
+> "Carikan gaya UI modern/minimalis di katalog UI Desain Visual Deployaja, ambil spesifikasi `design.md` & `style.md`-nya untuk membangun tampilan frontend, lalu pastikan situs App Pro saya memakai runtime `laravel`, jalankan Git deploy dari branch `main`, instal dependensi Composer, migrasi database, dan optimasi cache Laravel."
 
 **Urutan Tool:**
-1. `ui_styles_list` (`{"query": "editorial", "category": "editorial", "limit": 10}`) → memilih `style_id` terbaik (misalnya `001-flat-design`).
-2. `ui_styles_get` (`{"style_id": "001-flat-design", "kind": "both"}`) → mengambil spesifikasi lengkap `design.md` & `style.md` untuk diterapkan ke kode UI.
+1. `ui_styles_list` (`{"query": "minimalis", "category": "modern", "limit": 10}`) → memilih `style_id` terbaik (misalnya `002-minimalis` atau `001-flat-design`).
+2. `ui_styles_get` (`{"style_id": "002-minimalis", "kind": "both"}`) → mengambil spesifikasi lengkap `design.md` & `style.md` untuk diterapkan ke kode UI.
 3. `hosting_list_sites` → mengambil `service_id` situs paket `app-pro`.
 4. `hosting_runtime_action` (`{"service_id": "...", "action": "switch_runtime", "runtime": "laravel"}`) → memastikan runtime Laravel Full-Stack aktif.
 5. `hosting_runtime_action` (`{"service_id": "...", "action": "git_deploy", "repo_url": "https://github.com/org/app.git", "branch": "main"}`) → menarik kode terbaru.
