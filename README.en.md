@@ -18,16 +18,16 @@
   <p>
     <a href="https://deployaja.com/dashboard/ai-mcp"><img src="https://img.shields.io/badge/MCP%20Endpoint-deployaja.com%2Fapi%2Fmcp-111111?style=flat-square" alt="MCP Endpoint" /></a>
     <a href="https://modelcontextprotocol.io"><img src="https://img.shields.io/badge/Protocol-Streamable%20HTTP%20JSON--RPC%202.0-0F766E?style=flat-square" alt="Protocol" /></a>
-    <a href="./docs/en/02-tools-reference.md"><img src="https://img.shields.io/badge/Full%20CRUD-56%20Tools%20%7C%2020%20Scopes-2563EB?style=flat-square" alt="56 Tools | 20 Scopes" /></a>
+    <a href="./docs/en/02-tools-reference.md"><img src="https://img.shields.io/badge/Full%20CRUD-58%20Tools%20%7C%2020%20Scopes-2563EB?style=flat-square" alt="58 Tools | 20 Scopes" /></a>
     <a href="./docs/en/04-security-and-limits.md"><img src="https://img.shields.io/badge/Billing%20Page-Excluded-DC2626?style=flat-square" alt="Billing Excluded" /></a>
   </p>
 </div>
 
 ---
 
-Official public guide to connect **AI Agents & AI IDEs** (*Antigravity, Cursor, Claude Desktop, Claude Code CLI, Windsurf, Cline, OpenAI Agents,* or custom JSON-RPC clients) to your **[Deployaja.com](https://deployaja.com)** member account over **Model Context Protocol (MCP) Streamable HTTP v3.0**.
+Official public guide to connect **AI Agents & AI IDEs** (*Antigravity, Cursor, Claude Desktop, Claude Code CLI, Windsurf, Cline, OpenAI Agents,* or custom JSON-RPC clients) to your **[Deployaja.com](https://deployaja.com)** member account over **Model Context Protocol (MCP) Streamable HTTP v3.1**.
 
-> **Access Overview:** An MCP token (`dpj_mcp_*`) grants your AI Agent full **Create, Read, Update & Delete (CRUD)** control across all operational member dashboard features (**Cloud VPS, Shared/App Hosting, Domains & DNS, Security Advisor, Cloud Tools, Activity Logs, Support Tickets, Profile, SSH Keys, & Notifications**), **excluding the Billing & Balance page**.
+> **Access Overview:** An MCP token (`dpj_mcp_*`) grants your AI Agent full **Create, Read, Update & Delete (CRUD)** control across all operational member dashboard features (**Cloud VPS, Shared/App Hosting, Domains & DNS, UI Desain Visual 151 Styles, Security Advisor, Cloud Tools, Activity Logs, Support Tickets, Profile, SSH Keys, & Notifications**), **excluding the Billing & Balance page**.
 
 ---
 
@@ -90,13 +90,13 @@ curl -sS -X POST https://deployaja.com/api/mcp \
 
 | Group | Scope | Access | Summary |
 | :--- | :--- | :---: | :--- |
-| **Overview** | `dashboard:read` | Read | Active services summary, latest security score, daily quota, & non-billing logs |
+| **Overview** | `dashboard:read` | Read | Active services summary, 151 UI Desain Visual styles (`design.md`/`style.md`), latest security score, daily quota, & non-billing logs |
 | **Cloud VPS** | `vps:read` | Read | List VPS instances, specs/IP/OS details, & firewall rules |
 | **Cloud VPS** | `vps:write` | Write | `start`/`stop`/`restart` VPS, rename VPS, add/delete inbound firewall rules, & toggle auto-renew |
 | **Cloud VPS** | `vps:delete` | Delete | Permanently delete/terminate an owned Cloud VPS (requires `confirm_name`) |
 | **Hosting** | `hosting:read` | Read | List sites, details, file explorer, safe file read, backup snapshots, & live logs |
-| **Hosting** | `hosting:deploy` | Write | Create folders, write/rename/delete files, update config, switch domain, backup/restore, Git deploy, SSL, & WordPress actions |
-| **Hosting** | `hosting:exec` | Write | Verified App Pro build/migrate presets (`npm_install`, `npm_build`, `composer_install`, `laravel_migrate`, `laravel_optimize`) |
+| **Hosting** | `hosting:deploy` | Write | Create folders, write/rename/delete files, update config, switch domain, switch runtime (7 options), backup/restore, Git deploy, SSL, & WordPress actions |
+| **Hosting** | `hosting:exec` | Write | Verified App Pro build/migrate presets (`npm_install`, `npm_build`, `composer_install`, `laravel_key`, `laravel_migrate`, `laravel_cache`, `laravel_optimize`) |
 | **Hosting** | `hosting:delete` | Delete | Permanently delete a Hosting site & clean up linked DNS records (requires `confirm_domain`) |
 | **Domains & DNS** | `domains:read` | Read | List active domains, details, nameservers, expiry, & transfer lock status |
 | **Domains & DNS** | `domains:write` | Write | Update nameservers, registrar transfer lock, & toggle auto-renew |
@@ -127,7 +127,7 @@ curl -sS -X POST https://deployaja.com/api/mcp \
 | :--- | :--- | :--- |
 | [`README.en.md`](./README.en.md) | [`README.md`](./README.md) | Main overview & 3-minute Quickstart |
 | [`docs/en/01-quickstart.md`](./docs/en/01-quickstart.md) | [`docs/01-quickstart.md`](./docs/01-quickstart.md) | Per-client setup guides (Antigravity, Cursor, Claude, Windsurf, Cline, HTTP) |
-| [`docs/en/02-tools-reference.md`](./docs/en/02-tools-reference.md) | [`docs/02-tools-reference.md`](./docs/02-tools-reference.md) | Complete reference of all 56 MCP CRUD tools + argument schemas & JSON-RPC examples |
+| [`docs/en/02-tools-reference.md`](./docs/en/02-tools-reference.md) | [`docs/02-tools-reference.md`](./docs/02-tools-reference.md) | Complete reference of all 58 MCP CRUD tools + argument schemas & JSON-RPC examples |
 | [`docs/en/03-agent-workflows.md`](./docs/en/03-agent-workflows.md) | [`docs/03-agent-workflows.md`](./docs/03-agent-workflows.md) | End-to-end AI Agent workflows & ready-to-use prompts |
 | [`docs/en/04-security-and-limits.md`](./docs/en/04-security-and-limits.md) | [`docs/04-security-and-limits.md`](./docs/04-security-and-limits.md) | Access boundaries, RPM limits, 50/day WIB quota, & troubleshooting |
 | [`llms.txt`](./llms.txt) | [`llms.txt`](./llms.txt) | Structured summary optimized for direct AI Agent ingestion |

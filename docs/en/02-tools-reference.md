@@ -2,7 +2,7 @@
   <a href="../../README.en.md">← Home</a> &nbsp;|&nbsp; <a href="../02-tools-reference.md">🇮🇩 Bahasa Indonesia</a> &nbsp;|&nbsp; <strong>🇬🇧 English</strong>
 </p>
 
-# 02 — Complete Reference: All 56 Deployaja User MCP CRUD Tools
+# 02 — Complete Reference: All 58 Deployaja User MCP CRUD Tools
 
 Invoke any tool below via `POST https://deployaja.com/api/mcp` using the `tools/call` method:
 
@@ -20,10 +20,12 @@ Invoke any tool below via `POST https://deployaja.com/api/mcp` using the `tools/
 
 ---
 
-## 1. Dashboard Overview (`dashboard:read`)
+## 1. Dashboard Overview & UI Desain Visual (`dashboard:read`)
 | Tool | Op | Arguments | Description |
 | :--- | :---: | :--- | :--- |
 | `dashboard_overview` | R | `{}` | Summary of active services (VPS, Hosting, Domains), latest Security Advisor score, remaining daily quota (50/day), & last 10 non-billing activity logs. |
+| `ui_styles_list` | R | `query?`, `category?`, `tier?` (`0–6`), `limit?` (`1–50`) | Search and filter the 151 Deployaja UI Desain Visual styles catalog by keyword, category, or popularity tier. |
+| `ui_styles_get` | R | `style_id`, `kind?` (`design`\|`style`\|`both`) | Fetch `design.md` and/or `style.md` visual tokens & layout specifications for a style (e.g. `001-flat-design`). |
 
 ## 2. Cloud VPS (`vps:read`, `vps:write`, `vps:delete`)
 | Tool | Scope | Op | Required / Optional Arguments | Description |
@@ -55,9 +57,9 @@ Invoke any tool below via `POST https://deployaja.com/api/mcp` using the `tools/
 | `hosting_backup_create` | `hosting:deploy` | C | `service_id` | Create an on-demand off-site backup snapshot (max 5/hour). |
 | `hosting_backup_restore` | `hosting:deploy` | U | `service_id`, `snapshot_id` | Restore a site 1-click from a snapshot backup (max 3/hour). |
 | `hosting_read_logs` | `hosting:read` | R | `service_id`, `source?`, `lines?` (`10–200`) | Read `nginx_error`, `nginx_access`, `php_error`, `app_journal`, or `cron` logs. |
-| `hosting_run_command` | `hosting:exec` | U | `service_id`, `preset` | Run verified App Pro build/migrate presets (`npm_install`, `npm_build`, `composer_install`, `laravel_migrate`, `laravel_optimize`). |
+| `hosting_run_command` | `hosting:exec` | U | `service_id`, `preset` | Run verified App Pro build/migrate presets (`npm_install`, `npm_build`, `composer_install`, `laravel_key`, `laravel_migrate`, `laravel_cache`, `laravel_optimize`). |
 | `hosting_wp_action` | `hosting:deploy` | U | `service_id`, `action` | WordPress actions: `flush_cache`, `maintenance_on`, `maintenance_off`, `create_staging`, `backup_now`. |
-| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`), `repo_url?`, `branch?` | Trigger Git Auto-Deploy or restart the App Pro runtime. |
+| `hosting_runtime_action` | `hosting:deploy` | U | `service_id`, `action` (`git_deploy`\|`restart`\|`switch_runtime`), `runtime?`, `repo_url?`, `branch?` | Trigger Git Auto-Deploy (Static Web / App Pro), restart, or switch runtime (7 options) on App Pro. |
 | `hosting_setup_ssl` | `hosting:deploy` | U | `service_id`, `force_https?` | Issue/renew Let's Encrypt SSL certificate & toggle Force HTTPS. |
 | `hosting_delete_site` | `hosting:delete` | D | `service_id`, `confirm_domain` | Permanently delete a Hosting site & clean up DNS (requires exact `confirm_domain`). |
 
